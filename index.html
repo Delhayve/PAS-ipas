@@ -1,0 +1,880 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Gerak Tubuh</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="claude:search" content="Situs belajar IPAS berbahasa Indonesia tentang sistem saraf dan sistem gerak manusia. Isinya peta tubuh interaktif, jenis sendi, simulasi otot bisep dan trisep, alur impuls gerak sadar dan refleks, kelainan tulang, uji waktu reaksi, glosarium, dan kuis 12 soal. Tampilan terang dan gelap, cocok untuk pelajar SMP.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Source+Sans+3:wght@400;600;700&display=swap">
+<style>
+/* Layout: sticky tab bar, one view at a time (hash routing), interactive body map as the hero focus. */
+:root{
+  --bg:#eef3f1; --surface:#ffffff; --surface2:#e1ebe8; --fg:#12222a; --muted:#52646b; --line:#cbd9d5;
+  --accent:#0a6f6a; --accent-ink:#ffffff; --accent-soft:#d3ebe7; --warm:#d9502f; --warm-soft:#fbe0d8;
+  --ok:#1d7a46; --ok-soft:#d7efe0; --warn:#9a5c00; --figure:#b4cfca;
+  --display:"Bricolage Grotesque","Trebuchet MS",system-ui,sans-serif;
+  --text:"Source Sans 3","Segoe UI",system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0d191e; --surface:#14262e; --surface2:#1c3540; --fg:#e5efed; --muted:#9bb2b3; --line:#2a444d;
+    --accent:#4fd1c5; --accent-ink:#04201e; --accent-soft:#17403f; --warm:#ff8a6b; --warm-soft:#43251d;
+    --ok:#5fd38d; --ok-soft:#173a27; --warn:#f0b44c; --figure:#3b6169; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0d191e; --surface:#14262e; --surface2:#1c3540; --fg:#e5efed; --muted:#9bb2b3; --line:#2a444d;
+  --accent:#4fd1c5; --accent-ink:#04201e; --accent-soft:#17403f; --warm:#ff8a6b; --warm-soft:#43251d;
+  --ok:#5fd38d; --ok-soft:#173a27; --warn:#f0b44c; --figure:#3b6169; color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--text);font-size:16px;line-height:1.6;margin:0}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--surface)}
+h1,h2,h3,h4{font-family:var(--display);line-height:1.15;margin:0;text-wrap:balance;letter-spacing:-.01em}
+h1{font-size:clamp(2.4rem,7vw,4rem);font-weight:700}
+h2{font-size:clamp(1.6rem,4vw,2.2rem);font-weight:700}
+h3{font-size:1.2rem;font-weight:700}
+h4{font-size:1rem;font-weight:700}
+p{margin:0}
+a{color:var(--accent)}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--warm);outline-offset:2px}
+.wrap{max-width:1080px;margin-inline:auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.eyebrow{font-size:.78rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+.muted{color:var(--muted)}
+
+/* header */
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--surface);border-bottom:1px solid var(--line)}
+.top-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:10px 4px}
+.brand{font-family:var(--display);font-weight:700;font-size:1.25rem;text-decoration:none;color:var(--fg);display:flex;align-items:center;gap:8px}
+.brand i{display:inline-block;width:14px;height:14px;border-radius:50%;background:var(--warm)}
+.theme-btn{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:5px 14px;font-size:.88rem}
+.tabs{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;padding-bottom:0}
+.tabs::-webkit-scrollbar{display:none}
+.tabs a{flex:none;padding:9px 14px;text-decoration:none;color:var(--muted);font-weight:600;font-size:.95rem;border-bottom:3px solid transparent;display:flex;align-items:center;gap:6px}
+.tabs a[aria-current="page"]{color:var(--fg);border-bottom-color:var(--warm)}
+.tabs a .dot{width:6px;height:6px;border-radius:50%;background:var(--ok);opacity:0}
+.tabs a.seen .dot{opacity:1}
+
+/* views */
+main{padding-block:32px 56px}
+.view>*+*{margin-top:28px}
+.view-head{display:flex;flex-direction:column;gap:8px;max-width:62ch}
+.lead{font-size:1.1rem;color:var(--muted)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px;min-width:0}
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
+.btn{display:inline-block;border:0;border-radius:8px;padding:11px 20px;font-weight:700;text-decoration:none;background:var(--accent);color:var(--accent-ink)}
+.btn.alt{background:transparent;color:var(--fg);border:1.5px solid var(--fg)}
+.btn.small{padding:7px 14px;font-size:.9rem}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.scroll{overflow-x:auto}
+.pager{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:20px}
+
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:32px;align-items:center}
+.hero h1 span{color:var(--accent)}
+.hero .lead{margin-block:14px 22px}
+.hero .actions{display:flex;flex-wrap:wrap;gap:10px}
+.map-card{padding:14px}
+.map-card svg{display:block;width:100%;height:auto}
+.map-svg .chair{stroke:var(--line);stroke-width:9;stroke-linecap:round;fill:none}
+.map-svg .limb{stroke:var(--figure);stroke-linecap:round;fill:none}
+.map-svg .head{fill:var(--figure)}
+.map-svg .spine{stroke:var(--fg);stroke-width:3;stroke-dasharray:2 6;stroke-linecap:round;fill:none;opacity:.7}
+.map-svg .book{fill:var(--surface);stroke:var(--fg);stroke-width:2}
+.hot{cursor:pointer}
+.hot circle.ring{fill:var(--warm);opacity:.25}
+.hot circle.core{fill:var(--warm);stroke:var(--surface);stroke-width:2.5}
+.hot text{font-size:12px;font-weight:700;fill:var(--fg);pointer-events:none;paint-order:stroke;stroke:var(--surface);stroke-width:3px}
+.hot.on circle.core{fill:var(--accent)}
+.hot.on circle.ring{fill:var(--accent);opacity:.3}
+.info-box{margin-top:10px;background:var(--accent-soft);border-radius:8px;padding:12px 14px;min-height:5.2em}
+.info-box b{display:block;font-family:var(--display)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:5px 14px;font-size:.9rem;font-weight:600}
+.chip[aria-pressed="true"],.chip.on{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+
+.chapters{display:grid;gap:0;border-top:1px solid var(--line)}
+.chap{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:16px;align-items:center;padding:16px 4px;border-bottom:1px solid var(--line);text-decoration:none;color:var(--fg)}
+.chap .no{font-family:var(--display);font-size:1.8rem;font-weight:700;color:var(--warm);min-width:2ch}
+.chap p{color:var(--muted);font-size:.95rem}
+.chap .go{font-weight:700;color:var(--accent)}
+.chap:hover{background:var(--surface)}
+@media (max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}.chap{grid-template-columns:auto minmax(0,1fr)}.chap .go{display:none}}
+
+/* illustrations */
+.ill{display:block;width:100%;height:auto;background:var(--accent-soft);border-radius:8px}
+.ill .a{fill:var(--figure);stroke:var(--fg);stroke-width:1.5}
+.ill .b{fill:none;stroke:var(--fg);stroke-width:1.5;stroke-linecap:round}
+.ill .c{fill:var(--warm);stroke:none}
+.ill text{font-size:10px;fill:var(--fg);font-family:var(--text);font-weight:600}
+.tag{display:inline-block;font-size:.75rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;background:var(--warm-soft);color:var(--warm);border-radius:4px;padding:2px 8px;margin-block:12px 6px}
+.card h3+p{margin-top:6px}
+
+/* facts */
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:0;border-block:1px solid var(--line)}
+.fact{padding:16px 14px;border-left:1px solid var(--line)}
+.fact:first-child{border-left:0}
+.fact b{font-family:var(--display);font-size:2rem;display:block;color:var(--accent);line-height:1.1}
+.seg{display:flex;height:34px;border-radius:6px;overflow:hidden;margin-top:10px}
+.seg span{display:flex;align-items:center;justify-content:center;font-size:.8rem;font-weight:700;color:var(--accent-ink);min-width:0}
+.seg-legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:8px;font-size:.9rem}
+.seg-legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px}
+
+table{border-collapse:collapse;width:100%;min-width:560px;font-size:.95rem}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:var(--display);background:var(--surface2)}
+tbody th{background:transparent}
+
+/* joint explorer + arm */
+.explore{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:center}
+@media (max-width:760px){.explore{grid-template-columns:minmax(0,1fr)}}
+.explore h4{font-size:1.3rem;margin-block:8px 4px}
+.meter{height:12px;background:var(--surface2);border-radius:6px;overflow:hidden;margin-top:6px}
+.meter i{display:block;height:100%;background:var(--accent);width:0;transition:width .15s}
+.meter.warm i{background:var(--warm)}
+.muscle-row{margin-top:14px}
+.muscle-row b{display:flex;justify-content:space-between;gap:8px}
+input[type=range]{width:100%;accent-color:var(--warm)}
+.arm-svg{display:block;width:100%;max-width:300px;height:auto;margin-inline:auto}
+.arm-svg .bone{stroke:var(--figure);stroke-linecap:round;fill:none}
+.arm-svg .m1{fill:var(--warm);opacity:.9}
+.arm-svg .m2{fill:var(--accent);opacity:.9}
+.arm-svg text{font-size:12px;font-weight:700;fill:var(--fg)}
+
+/* flow */
+.flow-svg{min-width:640px;display:block;width:100%;height:auto}
+.flow-svg .node rect{fill:var(--surface);stroke:var(--line);stroke-width:2;rx:8}
+.flow-svg .node text{font-size:12px;font-weight:700;fill:var(--muted);text-anchor:middle}
+.flow-svg .node.lit rect{fill:var(--accent);stroke:var(--accent)}
+.flow-svg .node.lit text{fill:var(--accent-ink)}
+.flow-svg .node.late rect{fill:var(--warm-soft);stroke:var(--warm);stroke-dasharray:5 4}
+.flow-svg .node.late text{fill:var(--warm)}
+.flow-svg .edge{stroke:var(--line);stroke-width:4;fill:none;stroke-linecap:round}
+.flow-svg .edge.lit{stroke:var(--accent)}
+.flow-svg .edge.late{stroke:var(--warm);stroke-dasharray:6 5}
+.steps{display:flex;gap:6px;flex-wrap:wrap}
+.steps button{width:38px;height:38px;border-radius:50%;border:1.5px solid var(--line);background:var(--surface);font-weight:700}
+.steps button.on{background:var(--warm);border-color:var(--warm);color:#fff}
+.steps button.done{background:var(--accent-soft);border-color:var(--accent)}
+.step-text{background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--warm);border-radius:8px;padding:14px 16px;min-height:5.5em}
+.step-text b{font-family:var(--display)}
+
+/* health */
+.dis{display:flex;flex-direction:column;gap:6px}
+.dis .grp{font-size:.75rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--warm)}
+.dis .tip{margin-top:6px;font-size:.92rem;color:var(--muted);border-top:1px dashed var(--line);padding-top:6px}
+.check{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line)}
+.check input{width:20px;height:20px;margin-top:3px;accent-color:var(--accent);flex:none}
+.check label{cursor:pointer}
+
+/* lab */
+.rt{display:flex;align-items:center;justify-content:center;text-align:center;min-height:190px;border-radius:12px;font-family:var(--display);font-size:1.4rem;font-weight:700;padding:20px;border:2px dashed var(--line);background:var(--surface);cursor:pointer;user-select:none;width:100%;color:var(--fg)}
+.rt.wait{background:var(--warm-soft);border-color:var(--warm);color:var(--warm)}
+.rt.go{background:var(--ok);border-color:var(--ok);color:var(--accent-ink)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px;margin-top:12px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:10px 12px}
+.stat span{font-size:.8rem;color:var(--muted);display:block}
+.stat b{font-family:var(--display);font-size:1.4rem;font-variant-numeric:tabular-nums}
+ol.plain{margin:10px 0 0;padding-left:1.3em;display:grid;gap:6px}
+fieldset{border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin:0;min-width:0}
+legend{font-weight:700;padding-inline:6px}
+fieldset label{display:inline-flex;align-items:center;gap:6px;margin-right:14px}
+textarea,input[type=search]{width:100%;font:inherit;color:var(--fg);background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:10px 12px}
+.note{border-left:4px solid var(--warn);background:var(--warm-soft);padding:10px 14px;border-radius:0 8px 8px 0}
+dl.gl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:10px;margin:14px 0 0}
+dl.gl div{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:10px 14px}
+dl.gl dt{font-family:var(--display);font-weight:700;color:var(--accent)}
+dl.gl dd{margin:2px 0 0;font-size:.95rem}
+
+/* quiz */
+.quiz{max-width:720px}
+.qbar{height:8px;background:var(--surface2);border-radius:4px;overflow:hidden}
+.qbar i{display:block;height:100%;background:var(--accent);width:0;transition:width .25s}
+.opt{display:block;width:100%;text-align:left;background:var(--surface);border:1.5px solid var(--line);border-radius:8px;padding:12px 14px;margin-top:10px}
+.opt:hover:not(:disabled){border-color:var(--fg)}
+.opt.right{background:var(--ok-soft);border-color:var(--ok)}
+.opt.wrong{background:var(--warm-soft);border-color:var(--warm)}
+.opt:disabled{cursor:default}
+.explain{margin-top:14px;padding:12px 14px;border-radius:8px;background:var(--accent-soft)}
+.score{font-family:var(--display);font-size:3.4rem;font-weight:700;line-height:1;color:var(--accent)}
+footer{border-top:1px solid var(--line);padding-block:22px 40px;color:var(--muted);font-size:.9rem}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="top-row">
+      <a class="brand" href="#beranda"><i></i>Gerak Tubuh</a>
+      <button class="theme-btn" id="themeBtn" type="button">Mode gelap</button>
+    </div>
+    <nav class="tabs" aria-label="Bagian situs">
+      <a href="#beranda" data-v="beranda">Beranda<span class="dot"></span></a>
+      <a href="#saraf" data-v="saraf">Saraf<span class="dot"></span></a>
+      <a href="#gerak" data-v="gerak">Gerak<span class="dot"></span></a>
+      <a href="#alur" data-v="alur">Alur impuls<span class="dot"></span></a>
+      <a href="#sehat" data-v="sehat">Kesehatan<span class="dot"></span></a>
+      <a href="#lab" data-v="lab">Lab<span class="dot"></span></a>
+      <a href="#kuis" data-v="kuis">Kuis<span class="dot"></span></a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+<!-- BERANDA -->
+<section class="view" data-view="beranda">
+  <div class="hero">
+    <div>
+      <p class="eyebrow">IPAS · Sistem Saraf dan Sistem Gerak</p>
+      <h1>Satu perintah, <span>ratusan</span> otot bekerja.</h1>
+      <p class="lead">Untuk sekadar duduk dan membuka buku, otak, tulang belakang, otot, dan sendi harus bekerja bersama. Sentuh titik merah pada gambar untuk melihat tugas masing-masing.</p>
+      <div class="actions">
+        <a class="btn" href="#saraf">Mulai dari saraf</a>
+        <a class="btn alt" href="#kuis">Langsung ke kuis</a>
+      </div>
+    </div>
+    <div class="card map-card">
+      <svg class="map-svg" viewBox="0 0 420 340" role="img" aria-label="Gambar orang duduk membaca buku dengan empat titik: otak, tulang belakang, otot lengan, dan sendi lutut">
+        <path class="chair" d="M150 98 V236 H300 M160 236 V322 M290 236 V322"/>
+        <path class="limb" d="M190 112 L184 224" stroke-width="52"/>
+        <path class="limb" d="M184 226 L300 230" stroke-width="32"/>
+        <path class="limb" d="M300 230 L310 316" stroke-width="25"/>
+        <path class="limb" d="M310 320 L348 320" stroke-width="14"/>
+        <circle class="head" cx="214" cy="62" r="31"/>
+        <path class="spine" d="M204 98 C216 140 192 182 186 226"/>
+        <path class="limb" d="M214 126 L252 200" stroke-width="22"/>
+        <path class="limb" d="M252 200 L308 160" stroke-width="19"/>
+        <g transform="rotate(-24 312 140)"><rect class="book" x="286" y="116" width="62" height="44" rx="3"/><path d="M317 116 V160" stroke="currentColor" stroke-width="1.5" style="stroke:var(--fg)"/></g>
+        <g class="hot" data-k="otak" tabindex="0" role="button" aria-label="Otak"><circle class="ring" cx="214" cy="62" r="24"/><circle class="core" cx="214" cy="62" r="10"/><text x="252" y="48">Otak</text></g>
+        <g class="hot" data-k="tulang" tabindex="0" role="button" aria-label="Tulang belakang"><circle class="ring" cx="196" cy="165" r="22"/><circle class="core" cx="196" cy="165" r="10"/><text x="30" y="160">Tulang belakang</text></g>
+        <g class="hot" data-k="otot" tabindex="0" role="button" aria-label="Otot lengan"><circle class="ring" cx="236" cy="168" r="22"/><circle class="core" cx="236" cy="168" r="10"/><text x="250" y="116" style="display:none">Otot</text></g>
+        <g class="hot" data-k="sendi" tabindex="0" role="button" aria-label="Sendi lutut"><circle class="ring" cx="300" cy="230" r="22"/><circle class="core" cx="300" cy="230" r="10"/><text x="322" y="262">Sendi lutut</text></g>
+      </svg>
+      <div class="info-box" id="mapInfo" aria-live="polite"><b>Pilih sebuah titik</b>Penjelasan peran tiap bagian tubuh muncul di sini.</div>
+      <div class="chips" style="margin-top:10px" id="mapChips">
+        <button class="chip" type="button" data-k="otak">Otak</button>
+        <button class="chip" type="button" data-k="tulang">Tulang belakang</button>
+        <button class="chip" type="button" data-k="otot">Otot</button>
+        <button class="chip" type="button" data-k="sendi">Sendi</button>
+      </div>
+    </div>
+  </div>
+
+  <div>
+    <div class="view-head"><p class="eyebrow">Peta belajar</p><h2>Lima bab, satu alur</h2></div>
+    <div class="chapters" style="margin-top:14px">
+      <a class="chap" href="#saraf"><span class="no">1</span><div><h3>Sistem saraf</h3><p>Otak, sumsum tulang belakang, dan neuron pembawa impuls.</p></div><span class="go">Buka</span></a>
+      <a class="chap" href="#gerak"><span class="no">2</span><div><h3>Sistem gerak</h3><p>Rangka, lima jenis sendi, tiga jenis otot, dan simulasi bisep-trisep.</p></div><span class="go">Buka</span></a>
+      <a class="chap" href="#alur"><span class="no">3</span><div><h3>Alur impuls</h3><p>Bandingkan jalur gerak sadar dengan gerak refleks, tahap demi tahap.</p></div><span class="go">Buka</span></a>
+      <a class="chap" href="#sehat"><span class="no">4</span><div><h3>Kesehatan</h3><p>Delapan gangguan tulang, sendi, dan otot, plus daftar cek postur duduk.</p></div><span class="go">Buka</span></a>
+      <a class="chap" href="#lab"><span class="no">5</span><div><h3>Lab dan glosarium</h3><p>Uji waktu reaksi, praktikum refleks lutut, dan kamus istilah.</p></div><span class="go">Buka</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- SARAF -->
+<section class="view" data-view="saraf" hidden>
+  <div class="view-head">
+    <p class="eyebrow">Bab 1</p>
+    <h2>Sistem saraf: pusat komando tubuh</h2>
+    <p class="lead">Sistem saraf menerima rangsang, mengolahnya, lalu mengirim perintah ke otot dalam bentuk sinyal listrik yang disebut impuls.</p>
+  </div>
+  <div class="grid g3">
+    <article class="card">
+      <svg class="ill" viewBox="0 0 160 120" role="img" aria-label="Sketsa otak besar, otak kecil, dan batang otak">
+        <path class="a" d="M25 62 C20 28 55 10 85 14 C118 12 142 34 136 62 C134 78 118 84 104 82 L60 82 C40 84 28 76 25 62 Z"/>
+        <path class="b" d="M50 30 C58 40 52 52 62 58 M80 20 C88 34 80 46 92 56 M110 28 C104 40 114 50 122 56"/>
+        <ellipse class="a" cx="112" cy="94" rx="24" ry="12"/>
+        <path class="b" d="M96 94 H128 M99 99 H125"/>
+        <rect class="a" x="76" y="82" width="14" height="28" rx="6"/>
+        <text x="52" y="72">Otak besar</text><text x="100" y="116">Otak kecil</text>
+      </svg>
+      <p class="tag">Sistem saraf pusat</p>
+      <h3>Otak</h3>
+      <p>Otak besar mengolah rangsang dan mengirim perintah gerak sadar. Otak kecil menjaga keseimbangan dan ketepatan gerakan.</p>
+    </article>
+    <article class="card">
+      <svg class="ill" viewBox="0 0 160 120" role="img" aria-label="Sketsa ruas tulang belakang dengan sumsum tulang belakang di tengahnya">
+        <g class="a"><rect x="50" y="6" width="60" height="16" rx="6"/><rect x="50" y="26" width="60" height="16" rx="6"/><rect x="50" y="46" width="60" height="16" rx="6"/><rect x="50" y="66" width="60" height="16" rx="6"/><rect x="50" y="86" width="60" height="16" rx="6"/></g>
+        <rect class="c" x="76" y="2" width="8" height="112" rx="4"/>
+        <path class="b" d="M84 40 H128 M84 74 H128"/>
+        <text x="100" y="36" style="transform:translateY(-4px)">saraf</text><text x="6" y="60">ruas tulang</text><text x="90" y="112">sumsum</text>
+      </svg>
+      <p class="tag">Sistem saraf pusat</p>
+      <h3>Sumsum tulang belakang</h3>
+      <p>Berada di dalam saluran ruas tulang belakang. Menghantar impuls dari dan ke otak, dan menjadi pusat gerak refleks yang cepat.</p>
+    </article>
+    <article class="card">
+      <svg class="ill" viewBox="0 0 300 120" role="img" aria-label="Sketsa neuron dengan badan sel, dendrit, akson berselubung, dan ujung akson">
+        <path class="b" d="M40 50 L12 32 M40 58 L8 62 M42 70 L16 92 M52 42 L40 16"/>
+        <circle class="a" cx="56" cy="60" r="20"/><circle class="c" cx="56" cy="60" r="6"/>
+        <path class="b" d="M76 60 H236"/>
+        <g class="a"><rect x="96" y="52" width="30" height="16" rx="8"/><rect x="134" y="52" width="30" height="16" rx="8"/><rect x="172" y="52" width="30" height="16" rx="8"/></g>
+        <path class="b" d="M236 60 L268 40 M236 60 L272 60 M236 60 L266 82"/>
+        <text x="38" y="102">badan sel</text><text x="120" y="42">selubung mielin</text><text x="226" y="104">ujung akson</text>
+      </svg>
+      <p class="tag">Saraf tepi</p>
+      <h3>Neuron</h3>
+      <p><b>Neuron sensorik</b> membawa sinyal dari indra ke pusat saraf. <b>Neuron motorik</b> membawa perintah dari pusat saraf ke otot.</p>
+    </article>
+  </div>
+  <div class="card">
+    <h3>Dua kelompok saraf</h3>
+    <div class="grid g2" style="margin-top:12px">
+      <div><h4>Saraf pusat</h4><p class="muted">Otak dan sumsum tulang belakang. Tempat informasi diolah dan keputusan dibuat.</p></div>
+      <div><h4>Saraf tepi</h4><p class="muted">Saraf yang menghubungkan pusat saraf dengan kulit, mata, telinga, otot, dan organ lain.</p></div>
+    </div>
+  </div>
+  <div class="pager"><a class="btn alt small" href="#beranda">Beranda</a><a class="btn small" href="#gerak">Berikutnya: Sistem gerak</a></div>
+</section>
+
+<!-- GERAK -->
+<section class="view" data-view="gerak" hidden>
+  <div class="view-head">
+    <p class="eyebrow">Bab 2</p>
+    <h2>Sistem gerak: tulang, sendi, dan otot</h2>
+    <p class="lead">Tulang adalah alat gerak pasif. Otot adalah alat gerak aktif. Sendi menjadi engsel di antara keduanya.</p>
+  </div>
+
+  <div class="grid g3">
+    <div class="card"><h3>Tulang</h3><p class="muted" style="margin-top:6px">Alat gerak pasif. Menopang tubuh, memberi bentuk, melindungi organ (tengkorak melindungi otak, rusuk melindungi jantung dan paru-paru), dan menjadi tempat otot melekat.</p></div>
+    <div class="card"><h3>Sendi</h3><p class="muted" style="margin-top:6px">Pertemuan antartulang. Ujungnya dilapisi tulang rawan, diikat ligamen, dan dilumasi cairan sinovial supaya gerakan lentur.</p></div>
+    <div class="card"><h3>Otot</h3><p class="muted" style="margin-top:6px">Alat gerak aktif. Saat berkontraksi otot memendek dan menarik tulang lewat tendon. Saat berelaksasi otot memanjang lagi.</p></div>
+  </div>
+
+  <div>
+    <h3>Rangka manusia dewasa</h3>
+    <div class="facts" style="margin-top:12px">
+      <div class="fact"><b>206</b>tulang pada orang dewasa. Bayi lahir dengan sekitar 270 tulang yang belum menyatu.</div>
+      <div class="fact"><b>Femur</b>tulang paha, tulang terpanjang dan terkuat.</div>
+      <div class="fact"><b>Stapes</b>tulang sanggurdi di telinga tengah, sekitar 3 mm, tulang terkecil.</div>
+    </div>
+    <div class="grid g2" style="margin-top:16px">
+      <div class="card"><p class="tag" style="margin-top:0">Rangka aksial · 80 tulang</p><p class="muted">Sumbu tengah tubuh yang melindungi organ vital.</p>
+        <ul><li><b>Tengkorak</b> melindungi otak, mata, dan organ pendengaran.</li><li><b>Tulang rusuk dan sternum</b> membentuk rongga dada pelindung jantung dan paru-paru.</li><li><b>Tulang belakang</b> menopang tubuh dan melindungi sumsum tulang belakang.</li></ul></div>
+      <div class="card"><p class="tag" style="margin-top:0">Rangka apendikular · 126 tulang</p><p class="muted">Tulang anggota gerak dan gelang penghubungnya.</p>
+        <ul><li><b>Anggota atas:</b> selangka, belikat, humerus, radius, ulna, serta tulang tangan.</li><li><b>Anggota bawah:</b> gelang panggul, femur, patela, tibia, fibula, serta tulang kaki.</li></ul></div>
+    </div>
+    <div class="card" style="margin-top:16px">
+      <h4>33 ruas tulang belakang</h4>
+      <div class="seg" role="img" aria-label="Pembagian ruas tulang belakang: 7 leher, 12 punggung, 5 pinggang, 5 kelangkang, 4 ekor">
+        <span style="flex:7;background:var(--accent)">7</span><span style="flex:12;background:var(--warm)">12</span><span style="flex:5;background:var(--warn)">5</span><span style="flex:5;background:var(--ok)">5</span><span style="flex:4;background:var(--muted)">4</span>
+      </div>
+      <div class="seg-legend"><span><i style="background:var(--accent)"></i>Leher</span><span><i style="background:var(--warm)"></i>Punggung</span><span><i style="background:var(--warn)"></i>Pinggang</span><span><i style="background:var(--ok)"></i>Kelangkang</span><span><i style="background:var(--muted)"></i>Ekor</span></div>
+    </div>
+  </div>
+
+  <div>
+    <h3>Jelajahi lima jenis sendi gerak</h3>
+    <div class="chips" id="jointChips" style="margin-top:12px"></div>
+    <div class="card explore" style="margin-top:12px">
+      <div id="jointArt"></div>
+      <div id="jointText" aria-live="polite"></div>
+    </div>
+    <div class="scroll" style="margin-top:16px"><table>
+      <thead><tr><th>Jenis sendi</th><th>Contoh</th><th>Gerakan</th></tr></thead>
+      <tbody>
+        <tr><th>Engsel</th><td>Siku, lutut, ruas jari</td><td>Satu arah, menekuk dan meluruskan</td></tr>
+        <tr><th>Peluru</th><td>Bahu, pangkal paha</td><td>Ke segala arah</td></tr>
+        <tr><th>Putar</th><td>Leher (atlas dan aksis), lengan bawah</td><td>Berputar mengelilingi sumbu tulang lain</td></tr>
+        <tr><th>Pelana</th><td>Pangkal ibu jari</td><td>Dua arah, maju-mundur dan ke samping</td></tr>
+        <tr><th>Geser</th><td>Pergelangan tangan, antarruas tulang belakang</td><td>Bergeser tipis di permukaan rata</td></tr>
+      </tbody></table></div>
+  </div>
+
+  <div>
+    <h3>Tiga jenis otot</h3>
+    <div class="scroll" style="margin-top:12px"><table>
+      <thead><tr><th></th><th>Otot rangka</th><th>Otot polos</th><th>Otot jantung</th></tr></thead>
+      <tbody>
+        <tr><th>Bentuk sel</th><td>Silindris memanjang, berlurik, tidak bercabang</td><td>Gelendong, tanpa lurik</td><td>Silindris bercabang, berlurik, ada diskus interkalaris</td></tr>
+        <tr><th>Inti sel</th><td>Banyak, di tepi sel</td><td>Satu, di tengah</td><td>Satu atau dua, di tengah</td></tr>
+        <tr><th>Cara kerja</th><td>Sadar (volunter)</td><td>Tidak sadar (involunter)</td><td>Tidak sadar, berdenyut teratur seumur hidup</td></tr>
+        <tr><th>Sifat</th><td>Cepat dan kuat, mudah lelah</td><td>Lambat, tidak mudah lelah</td><td>Ritmis, tidak pernah lelah</td></tr>
+        <tr><th>Letak</th><td>Menempel pada tulang rangka</td><td>Dinding lambung, usus, pembuluh darah</td><td>Dinding jantung (miokardium)</td></tr>
+      </tbody></table></div>
+  </div>
+
+  <div>
+    <h3>Simulasi otot antagonis</h3>
+    <p class="muted" style="margin-top:4px">Geser tuas untuk menekuk atau meluruskan lengan. Perhatikan pasangan otot yang bekerja berlawanan.</p>
+    <div class="card explore" style="margin-top:12px">
+      <svg class="arm-svg" viewBox="0 0 300 300" role="img" aria-label="Lengan dari samping: bisep di depan lengan atas, trisep di belakang, lengan bawah berputar di siku">
+        <path class="bone" d="M120 30 L120 160" stroke-width="22"/>
+        <ellipse id="triceps" class="m2" cx="98" cy="95" rx="12" ry="46"/>
+        <ellipse id="biceps" class="m1" cx="142" cy="95" rx="12" ry="46"/>
+        <g id="fore"><path class="bone" d="M120 160 L120 260" stroke-width="18"/><ellipse cx="120" cy="272" rx="12" ry="14" fill="var(--figure)"/></g>
+        <circle cx="120" cy="160" r="9" fill="var(--surface)" stroke="var(--fg)" stroke-width="2"/>
+        <text x="176" y="90">Bisep</text><text x="20" y="90">Trisep</text><text x="140" y="164">Siku</text>
+      </svg>
+      <div>
+        <label for="angle"><b>Sudut siku:</b> <span id="angleVal">0</span>°</label>
+        <input id="angle" type="range" min="0" max="140" value="0">
+        <div class="row" style="margin:10px 0"><button class="btn small" id="flexBtn" type="button">Tekuk (fleksi)</button><button class="btn alt small" id="extBtn" type="button">Luruskan (ekstensi)</button></div>
+        <div class="muscle-row"><b><span>Bisep</span><span id="bState">Rileks</span></b><div class="meter warm"><i id="bBar"></i></div></div>
+        <div class="muscle-row"><b><span>Trisep</span><span id="tState">Berkontraksi</span></b><div class="meter"><i id="tBar"></i></div></div>
+        <p class="muted" id="armNote" style="margin-top:12px"></p>
+      </div>
+    </div>
+    <div class="card" style="margin-top:16px"><h4>Otot sinergis bekerja searah</h4>
+      <p class="muted" style="margin-top:6px">Berbeda dari antagonis, otot sinergis berkontraksi bersamaan ke arah yang sama. Contohnya otot interkostal yang mengangkat rusuk saat menarik napas, serta pronator teres dan pronator kuadratus yang memutar lengan bawah sehingga telapak tangan menelungkup.</p></div>
+  </div>
+  <div class="pager"><a class="btn alt small" href="#saraf">Sebelumnya: Saraf</a><a class="btn small" href="#alur">Berikutnya: Alur impuls</a></div>
+</section>
+
+<!-- ALUR -->
+<section class="view" data-view="alur" hidden>
+  <div class="view-head">
+    <p class="eyebrow">Bab 3</p>
+    <h2>Jalur impuls: sadar atau refleks</h2>
+    <p class="lead">Gerak sadar melewati otak, jadi lebih lambat tetapi terencana. Gerak refleks langsung diputar di sumsum tulang belakang, jadi jauh lebih cepat.</p>
+  </div>
+  <div class="chips" id="modeChips">
+    <button class="chip" type="button" data-m="sadar" aria-pressed="true">Gerak sadar: meraih pena</button>
+    <button class="chip" type="button" data-m="refleks" aria-pressed="false">Gerak refleks: menyentuh benda panas</button>
+  </div>
+  <div class="card scroll" style="padding:12px">
+    <svg class="flow-svg" viewBox="0 0 720 230" role="img" aria-label="Diagram jalur impuls dari reseptor, neuron sensorik, sumsum tulang belakang, otak, neuron motorik, hingga otot">
+      <path id="e12" class="edge" d="M128 160 H157"/>
+      <path id="e23" class="edge" d="M273 160 H302"/>
+      <path id="e34" class="edge" d="M360 138 V82"/>
+      <path id="e35" class="edge" d="M418 160 H447"/>
+      <path id="e56" class="edge" d="M563 160 H592"/>
+      <g id="n1" class="node"><rect x="12" y="138" width="116" height="44"/><text x="70" y="157">Reseptor</text><text x="70" y="172" style="font-weight:400;font-size:10px">kulit / indra</text></g>
+      <g id="n2" class="node"><rect x="157" y="138" width="116" height="44"/><text x="215" y="157">Neuron</text><text x="215" y="172" style="font-weight:400;font-size:10px">sensorik</text></g>
+      <g id="n3" class="node"><rect x="302" y="138" width="116" height="44"/><text x="360" y="157">Sumsum</text><text x="360" y="172" style="font-weight:400;font-size:10px">tulang belakang</text></g>
+      <g id="n4" class="node"><rect x="302" y="38" width="116" height="44"/><text x="360" y="57">Otak</text><text x="360" y="72" style="font-weight:400;font-size:10px">pusat pengolah</text></g>
+      <g id="n5" class="node"><rect x="447" y="138" width="116" height="44"/><text x="505" y="157">Neuron</text><text x="505" y="172" style="font-weight:400;font-size:10px">motorik</text></g>
+      <g id="n6" class="node"><rect x="592" y="138" width="116" height="44"/><text x="650" y="157">Otot</text><text x="650" y="172" style="font-weight:400;font-size:10px">efektor</text></g>
+    </svg>
+  </div>
+  <div class="row"><div class="steps" id="steps"></div><button class="btn small" id="playBtn" type="button">Putar otomatis</button></div>
+  <div class="step-text" id="stepText" aria-live="polite"></div>
+  <div class="grid g2">
+    <div class="card"><h4>Gerak sadar</h4><p class="muted">Impuls diolah otak lebih dulu, sehingga gerakan terencana. Contoh: menulis, berjalan ke sekolah, mengangkat buku.</p></div>
+    <div class="card"><h4>Gerak refleks</h4><p class="muted">Impuls hanya sampai sumsum tulang belakang lalu langsung kembali ke otot. Otak baru diberi tahu sesudahnya. Contoh: menarik tangan dari benda panas, berkedip.</p></div>
+  </div>
+  <div class="pager"><a class="btn alt small" href="#gerak">Sebelumnya: Gerak</a><a class="btn small" href="#sehat">Berikutnya: Kesehatan</a></div>
+</section>
+
+<!-- SEHAT -->
+<section class="view" data-view="sehat" hidden>
+  <div class="view-head">
+    <p class="eyebrow">Bab 4</p>
+    <h2>Gangguan dan perawatan sistem gerak</h2>
+    <p class="lead">Duduk membungkuk berjam-jam membebani tulang belakang secara tidak merata dan menambah risiko kelainan lengkung punggung.</p>
+  </div>
+  <div class="chips" id="disChips">
+    <button class="chip" type="button" data-g="semua" aria-pressed="true">Semua</button>
+    <button class="chip" type="button" data-g="belakang" aria-pressed="false">Tulang belakang</button>
+    <button class="chip" type="button" data-g="tulang" aria-pressed="false">Tulang</button>
+    <button class="chip" type="button" data-g="sendi" aria-pressed="false">Sendi</button>
+    <button class="chip" type="button" data-g="otot" aria-pressed="false">Otot dan ligamen</button>
+  </div>
+  <div class="grid g3" id="disGrid"></div>
+
+  <div class="grid g2">
+    <div class="card">
+      <h3>Cek postur belajarmu</h3>
+      <p class="muted">Centang yang sudah kamu lakukan hari ini.</p>
+      <div id="checks" style="margin-top:8px"></div>
+      <div style="margin-top:14px"><b id="chkText">0 dari 6 kebiasaan baik</b><div class="meter"><i id="chkBar"></i></div></div>
+    </div>
+    <div class="card">
+      <h3>Duduk benar dan duduk salah</h3>
+      <div class="grid g2" style="margin-top:10px">
+        <div><p class="tag" style="background:var(--ok-soft);color:var(--ok);margin-top:0">Benar</p><p>Punggung tegak bersandar, bahu rileks, layar sejajar atau sedikit di bawah mata, siku sekitar 90°, telapak kaki menapak lantai.</p></div>
+        <div><p class="tag" style="margin-top:0">Salah</p><p>Punggung melengkung, leher menunduk dalam (<i>text neck</i>), duduk miring bertumpu satu pinggul, atau kaki menggantung.</p></div>
+      </div>
+    </div>
+  </div>
+  <div class="grid g3">
+    <div class="card"><h4>Membawa tas</h4><p class="muted" style="margin-top:6px">Pakai kedua tali ransel, tempelkan tas dekat punggung, dan jaga beratnya sekitar 10 sampai 15 persen berat badan.</p></div>
+    <div class="card"><h4>Kalsium dan vitamin D</h4><p class="muted" style="margin-top:6px">Susu, yoghurt, tempe, ikan teri, dan sayuran hijau, ditambah berjemur pagi secukupnya, menjaga tulang tetap padat.</p></div>
+    <div class="card"><h4>Gerak dan istirahat</h4><p class="muted" style="margin-top:6px">Pemanasan sebelum olahraga, aktif minimal 30 menit sehari, tidur 7 sampai 9 jam, dan berdiri meregang tiap 30 sampai 45 menit saat duduk lama.</p></div>
+  </div>
+  <div class="pager"><a class="btn alt small" href="#alur">Sebelumnya: Alur impuls</a><a class="btn small" href="#lab">Berikutnya: Lab</a></div>
+</section>
+
+<!-- LAB -->
+<section class="view" data-view="lab" hidden>
+  <div class="view-head">
+    <p class="eyebrow">Bab 5</p>
+    <h2>Lab: ukur, amati, pelajari istilah</h2>
+  </div>
+
+  <div class="grid g2" style="align-items:start">
+    <div>
+      <h3>Uji waktu reaksi</h3>
+      <p class="muted" style="margin:4px 0 12px">Klik kotak untuk mulai. Saat berubah hijau, klik secepat mungkin. Sinyal dari mata harus melewati otak sebelum jari bergerak, jadi rata-rata manusia sekitar 250 milidetik.</p>
+      <button class="rt" id="rt" type="button">Klik untuk mulai</button>
+      <div class="stats">
+        <div class="stat"><span>Terakhir</span><b id="rtLast">-</b></div>
+        <div class="stat"><span>Terbaik</span><b id="rtBest">-</b></div>
+        <div class="stat"><span>Rata-rata 5 terakhir</span><b id="rtAvg">-</b></div>
+      </div>
+      <p class="muted" id="rtHist" style="margin-top:10px">Belum ada percobaan.</p>
+      <button class="btn alt small" id="rtReset" type="button" style="margin-top:8px">Reset</button>
+    </div>
+    <div>
+      <h3>Praktikum refleks lutut</h3>
+      <p class="muted" style="margin:4px 0">Ketukan pada tendon patela meregangkan otot paha depan. Impuls lewat sumsum tulang belakang dan paha langsung menendang sebelum otak sempat menyadarinya.</p>
+      <ol class="plain">
+        <li>Teman duduk di tepi bangku tinggi, kaki menggantung bebas.</li>
+        <li>Pastikan otot pahanya rileks dan pandangannya lurus ke depan.</li>
+        <li>Raba cekungan tepat di bawah tempurung lutut.</li>
+        <li>Ketuk pelan dengan palu karet atau sisi telapak tanganmu.</li>
+        <li>Ulangi saat otot paha ditegangkan, lalu saat teman sedang berhitung.</li>
+      </ol>
+      <p class="note" style="margin-top:12px">Ketuk lembut saja. Jangan memukul lutut dengan benda keras.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Lembar pengamatan</h3>
+    <form id="obsForm" class="grid g3" style="margin-top:12px">
+      <fieldset><legend>Kaki rileks menggantung</legend>
+        <label><input type="radio" name="o1" value="Kuat"> Kuat</label><label><input type="radio" name="o1" value="Lemah"> Lemah</label><label><input type="radio" name="o1" value="Tidak ada"> Tidak ada</label></fieldset>
+      <fieldset><legend>Paha sengaja ditegangkan</legend>
+        <label><input type="radio" name="o2" value="Kuat"> Kuat</label><label><input type="radio" name="o2" value="Lemah"> Lemah</label><label><input type="radio" name="o2" value="Tidak ada"> Tidak ada</label></fieldset>
+      <fieldset><legend>Perhatian dialihkan</legend>
+        <label><input type="radio" name="o3" value="Kuat"> Kuat</label><label><input type="radio" name="o3" value="Lemah"> Lemah</label><label><input type="radio" name="o3" value="Tidak ada"> Tidak ada</label></fieldset>
+      <div style="grid-column:1/-1"><label for="obsNote"><b>Catatan kelompok</b></label>
+        <textarea id="obsNote" rows="3" placeholder="Tulis dugaan kelompokmu tentang apa yang terjadi"></textarea></div>
+      <div class="row" style="grid-column:1/-1"><button class="btn small" type="submit">Simpan di perangkat ini</button><span id="obsMsg" class="muted" aria-live="polite"></span></div>
+    </form>
+    <p class="muted" style="margin-top:10px">Pembanding: refleks biasanya muncul jelas saat kaki rileks dan saat perhatian dialihkan, dan melemah saat otot ditegangkan.</p>
+  </div>
+
+  <div>
+    <h3>Glosarium</h3>
+    <label for="glq" class="muted">Cari istilah</label>
+    <input id="glq" type="search" placeholder="Contoh: refleks, ligamen, neuron">
+    <p class="muted" id="glCount" style="margin-top:8px"></p>
+    <dl class="gl" id="gl"></dl>
+  </div>
+  <div class="pager"><a class="btn alt small" href="#sehat">Sebelumnya: Kesehatan</a><a class="btn small" href="#kuis">Lanjut ke kuis</a></div>
+</section>
+
+<!-- KUIS -->
+<section class="view" data-view="kuis" hidden>
+  <div class="view-head">
+    <p class="eyebrow">Evaluasi</p>
+    <h2>Kuis 12 soal</h2>
+    <p class="lead">Urutan soal diacak setiap kali mulai. Pembahasan muncul setelah kamu menjawab.</p>
+  </div>
+  <div class="quiz card" id="quiz"></div>
+</section>
+
+</main>
+
+<footer><div class="wrap">Gerak Tubuh · media belajar IPAS tentang sistem saraf dan sistem gerak manusia. Gambar dibuat sebagai sketsa skematis, bukan model anatomi yang akurat.</div></footer>
+
+<script>
+(function(){
+  var $=function(s,r){return (r||document).querySelector(s)};
+  var $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+  function store(k,v){try{if(v===undefined){return localStorage.getItem(k)}localStorage.setItem(k,v)}catch(e){return null}}
+
+  /* ---------- router ---------- */
+  var views=$$('.view'), tabs=$$('.tabs a'), seen={};
+  try{seen=JSON.parse(store('gt-seen')||'{}')||{}}catch(e){seen={}}
+  function show(){
+    var h=(location.hash||'#beranda').slice(1);
+    if(!views.some(function(v){return v.dataset.view===h})) h='beranda';
+    views.forEach(function(v){v.hidden=v.dataset.view!==h});
+    tabs.forEach(function(a){
+      if(a.dataset.v===h){a.setAttribute('aria-current','page')}else{a.removeAttribute('aria-current')}
+      a.classList.toggle('seen',!!seen[a.dataset.v]);
+    });
+    seen[h]=1; store('gt-seen',JSON.stringify(seen));
+    var cur=$('.tabs a[aria-current]'); if(cur&&cur.scrollIntoView){try{cur.scrollIntoView({inline:'center',block:'nearest'})}catch(e){}}
+    window.scrollTo(0,0);
+  }
+  window.addEventListener('hashchange',show); show();
+
+  /* ---------- theme ---------- */
+  var tb=$('#themeBtn'), root=document.documentElement;
+  function isDark(){var t=root.getAttribute('data-theme');return t?t==='dark':window.matchMedia('(prefers-color-scheme: dark)').matches}
+  function label(){tb.textContent=isDark()?'Mode terang':'Mode gelap'}
+  var saved=store('gt-theme'); if(saved==='dark'||saved==='light'){root.setAttribute('data-theme',saved)}
+  label();
+  tb.addEventListener('click',function(){var n=isDark()?'light':'dark';root.setAttribute('data-theme',n);store('gt-theme',n);label()});
+
+  /* ---------- body map ---------- */
+  var MAP={
+    otak:['Otak','Mengolah isi bacaan dan mengirim perintah sadar lewat saraf motorik agar tubuh tetap tegak dan tangan memegang buku.'],
+    tulang:['Tulang belakang','Menopang postur duduk dan menjadi jalur utama impuls antara otak dan otot. Di dalamnya terlindung sumsum tulang belakang.'],
+    otot:['Otot','Berkontraksi dan berelaksasi atas perintah saraf motorik untuk mengangkat buku dan menjaga keseimbangan badan.'],
+    sendi:['Sendi','Bertindak sebagai engsel dan poros antartulang, sehingga pinggul, lutut, dan siku bisa menekuk saat duduk.']
+  };
+  function pick(k){
+    var d=MAP[k]; $('#mapInfo').innerHTML='<b>'+d[0]+'</b>'+d[1];
+    $$('.hot').forEach(function(g){g.classList.toggle('on',g.dataset.k===k)});
+    $$('#mapChips .chip').forEach(function(c){c.classList.toggle('on',c.dataset.k===k)});
+  }
+  $$('.hot').forEach(function(g){
+    g.addEventListener('click',function(){pick(g.dataset.k)});
+    g.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();pick(g.dataset.k)}});
+  });
+  $$('#mapChips .chip').forEach(function(c){c.addEventListener('click',function(){pick(c.dataset.k)})});
+
+  /* ---------- joints ---------- */
+  var MK='<defs><marker id="jm" viewBox="0 0 8 8" refX="6" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L8 4 L0 8 z" fill="var(--warm)"/></marker></defs>';
+  var JOINTS=[
+    {n:'Engsel',arah:'1 arah',c:'Siku, lutut, ruas jari',d:'Gerak hanya pada satu bidang, seperti engsel pintu: menekuk dan meluruskan.',
+     s:'<line class="b" x1="30" y1="80" x2="100" y2="80" stroke-width="10"/><line class="b" x1="100" y1="80" x2="160" y2="30" stroke-width="10" stroke-dasharray="1 0"/><line x1="100" y1="80" x2="160" y2="80" stroke="var(--line)" stroke-width="10" stroke-linecap="round" stroke-dasharray="2 12"/><circle class="a" cx="100" cy="80" r="9"/><path d="M135 80 A35 35 0 0 0 126 56" fill="none" stroke="var(--warm)" stroke-width="2.5" marker-end="url(#jm)"/>'},
+    {n:'Peluru',arah:'Segala arah',c:'Bahu, pangkal paha',d:'Ujung tulang yang bulat masuk ke mangkuk sendi, sehingga tulang bisa berputar ke segala arah.',
+     s:'<line class="b" x1="100" y1="70" x2="100" y2="12" stroke-width="10"/><line x1="100" y1="70" x2="100" y2="12" stroke="var(--warm)" stroke-width="3" stroke-dasharray="3 5" transform="rotate(38 100 70)"/><line x1="100" y1="70" x2="100" y2="12" stroke="var(--warm)" stroke-width="3" stroke-dasharray="3 5" transform="rotate(-38 100 70)"/><circle class="a" cx="100" cy="70" r="20"/><path class="b" d="M68 58 A40 40 0 1 0 132 58" stroke-width="5"/>'},
+    {n:'Putar',arah:'Berputar',c:'Leher, lengan bawah',d:'Satu tulang berputar mengelilingi sumbu tulang lain, misalnya atlas yang berputar pada aksis saat kepala menoleh.',
+     s:'<rect class="a" x="90" y="34" width="20" height="74" rx="6"/><ellipse cx="100" cy="46" rx="38" ry="12" fill="none" stroke="var(--fg)" stroke-width="3"/><path d="M62 46 A38 12 0 0 1 138 46" fill="none" stroke="var(--warm)" stroke-width="2.5" marker-end="url(#jm)" transform="translate(0 -14)"/>'},
+    {n:'Pelana',arah:'2 arah',c:'Pangkal ibu jari',d:'Dua permukaan berbentuk pelana saling menumpang, memberi gerak maju-mundur dan ke samping.',
+     s:'<path class="a" d="M40 108 Q100 56 160 108 Z"/><path class="a" d="M44 14 Q100 72 156 14 Z"/><path d="M60 62 H140" stroke="var(--warm)" stroke-width="2.5" marker-start="url(#jm)" marker-end="url(#jm)"/><path d="M100 58 V76" stroke="var(--warm)" stroke-width="2.5" marker-start="url(#jm)" marker-end="url(#jm)"/>'},
+    {n:'Geser',arah:'Bergeser',c:'Pergelangan tangan, antarruas belakang',d:'Permukaan tulang yang rata saling bergeser sedikit. Gerakannya terbatas tetapi memberi keluwesan.',
+     s:'<rect class="a" x="40" y="30" width="110" height="28" rx="5"/><rect class="a" x="52" y="62" width="110" height="28" rx="5"/><path d="M60 20 H140" stroke="var(--warm)" stroke-width="2.5" marker-start="url(#jm)" marker-end="url(#jm)"/>'}
+  ];
+  var jc=$('#jointChips');
+  JOINTS.forEach(function(j,i){
+    var b=document.createElement('button');b.type='button';b.className='chip';b.textContent=j.n;b.setAttribute('aria-pressed','false');
+    b.addEventListener('click',function(){setJoint(i)});jc.appendChild(b);
+  });
+  function setJoint(i){
+    var j=JOINTS[i];
+    $$('#jointChips .chip').forEach(function(c,x){c.setAttribute('aria-pressed',x===i?'true':'false')});
+    $('#jointArt').innerHTML='<svg class="ill" viewBox="0 0 200 120" role="img" aria-label="Sketsa sendi '+j.n.toLowerCase()+'">'+MK+j.s+'</svg>';
+    $('#jointText').innerHTML='<span class="tag" style="margin-top:0">'+j.arah+'</span><h4>Sendi '+j.n.toLowerCase()+'</h4><p>'+j.d+'</p><p class="muted" style="margin-top:8px"><b>Contoh:</b> '+j.c+'</p>';
+  }
+  setJoint(0);
+
+  /* ---------- arm simulation ---------- */
+  var ang=$('#angle'), anim=null;
+  function setArm(a){
+    a=+a; var t=a/140;
+    ang.value=a; $('#angleVal').textContent=Math.round(a);
+    $('#fore').setAttribute('transform','rotate('+(-a)+' 120 160)');
+    var b=$('#biceps'), tr=$('#triceps');
+    b.setAttribute('rx',(10+16*t).toFixed(1)); b.setAttribute('ry',(46-8*t).toFixed(1));
+    tr.setAttribute('rx',(20-11*t).toFixed(1)); tr.setAttribute('ry',(46+4*t).toFixed(1));
+    $('#bBar').style.width=Math.round(t*100)+'%'; $('#tBar').style.width=Math.round((1-t)*100)+'%';
+    $('#bState').textContent=t>.5?'Berkontraksi':(t>.15?'Mulai menegang':'Rileks');
+    $('#tState').textContent=t<.5?'Berkontraksi':(t<.85?'Mulai mengendur':'Berelaksasi');
+    $('#armNote').textContent=t>.5?'Bisep memendek dan menarik lengan bawah ke atas. Trisep memanjang agar siku bisa menekuk.':'Trisep memendek dan meluruskan siku. Bisep memanjang dan mengendur.';
+  }
+  function go(to){
+    if(anim)cancelAnimationFrame(anim);
+    var from=+ang.value, t0=null, dur=Math.abs(to-from)*9+1;
+    function f(ts){if(t0===null)t0=ts;var p=Math.min(1,(ts-t0)/dur);setArm(from+(to-from)*p);if(p<1)anim=requestAnimationFrame(f)}
+    anim=requestAnimationFrame(f);
+  }
+  ang.addEventListener('input',function(){if(anim)cancelAnimationFrame(anim);setArm(ang.value)});
+  $('#flexBtn').addEventListener('click',function(){go(140)});
+  $('#extBtn').addEventListener('click',function(){go(0)});
+  setArm(0);
+
+  /* ---------- flow ---------- */
+  var FLOW={
+    sadar:{
+      steps:[
+        ['Reseptor menerima rangsang','Mata melihat pena di meja. Reseptor di retina mengubah cahaya menjadi impuls.',['n1'],[]],
+        ['Neuron sensorik membawa impuls','Impuls berjalan lewat saraf sensorik menuju sumsum tulang belakang.',['n1','n2'],['e12']],
+        ['Sumsum meneruskan ke otak','Sumsum tulang belakang menjadi jalur naik menuju otak.',['n1','n2','n3'],['e12','e23']],
+        ['Otak mengolah dan memutuskan','Otak besar menyadari pena itu dan memutuskan untuk meraihnya. Otak kecil mengatur ketepatan gerak.',['n1','n2','n3','n4'],['e12','e23','e34']],
+        ['Neuron motorik membawa perintah','Perintah turun lewat sumsum lalu saraf motorik menuju otot lengan dan jari.',['n1','n2','n3','n4','n5'],['e12','e23','e34','e35']],
+        ['Otot berkontraksi','Otot lengan memendek, menarik tulang, dan tangan meraih pena.',['n1','n2','n3','n4','n5','n6'],['e12','e23','e34','e35','e56']]
+      ],late:{}
+    },
+    refleks:{
+      steps:[
+        ['Reseptor menerima rangsang','Reseptor panas di ujung jari menerima suhu yang sangat tinggi.',['n1'],[]],
+        ['Neuron sensorik membawa impuls','Impuls berlari lewat saraf sensorik menuju sumsum tulang belakang.',['n1','n2'],['e12']],
+        ['Sumsum memutar impuls','Neuron perantara di sumsum langsung meneruskan impuls. Jalur ke otak dilewati.',['n1','n2','n3'],['e12','e23']],
+        ['Neuron motorik membawa perintah','Perintah keluar dari sumsum lewat saraf motorik, tanpa menunggu otak.',['n1','n2','n3','n5'],['e12','e23','e35']],
+        ['Otot bereaksi','Otot lengan berkontraksi dan tangan tertarik dari benda panas dalam sepersekian detik.',['n1','n2','n3','n5','n6'],['e12','e23','e35','e56']],
+        ['Otak diberi tahu belakangan','Setelah tangan menjauh, impuls naik ke otak dan kamu baru merasa panas dan sadar apa yang terjadi.',['n1','n2','n3','n5','n6'],['e12','e23','e35','e56'],['n4'],['e34']]
+      ]
+    }
+  };
+  var mode='sadar', step=0, timer=null;
+  var stepBox=$('#steps');
+  for(var i=0;i<6;i++){(function(i){var b=document.createElement('button');b.type='button';b.textContent=i+1;b.setAttribute('aria-label','Tahap '+(i+1));b.addEventListener('click',function(){stopPlay();step=i;drawFlow()});stepBox.appendChild(b)})(i)}
+  function drawFlow(){
+    var s=FLOW[mode].steps[step];
+    ['n1','n2','n3','n4','n5','n6'].forEach(function(id){var n=$('#'+id);n.setAttribute('class','node'+(s[2].indexOf(id)>-1?' lit':'')+((s[4]&&s[4].indexOf(id)>-1)?' late':''))});
+    ['e12','e23','e34','e35','e56'].forEach(function(id){var e=$('#'+id);e.setAttribute('class','edge'+(s[3].indexOf(id)>-1?' lit':'')+((s[5]&&s[5].indexOf(id)>-1)?' late':''))});
+    $('#stepText').innerHTML='<b>Tahap '+(step+1)+' dari 6 · '+s[0]+'</b><br>'+s[1];
+    $$('#steps button').forEach(function(b,x){b.className=x===step?'on':(x<step?'done':'')});
+  }
+  function stopPlay(){if(timer){clearInterval(timer);timer=null}$('#playBtn').textContent='Putar otomatis'}
+  $('#playBtn').addEventListener('click',function(){
+    if(timer){stopPlay();return}
+    step=0;drawFlow();$('#playBtn').textContent='Hentikan';
+    timer=setInterval(function(){if(step<5){step++;drawFlow()}else{stopPlay()}},1800);
+  });
+  $$('#modeChips .chip').forEach(function(c){c.addEventListener('click',function(){
+    stopPlay();mode=c.dataset.m;step=0;
+    $$('#modeChips .chip').forEach(function(x){x.setAttribute('aria-pressed',x===c?'true':'false')});drawFlow();
+  })});
+  drawFlow();
+
+  /* ---------- disorders ---------- */
+  var DIS=[
+    ['Skoliosis','belakang','Tulang belakang melengkung ke samping membentuk huruf S atau C. Sering dikaitkan dengan duduk miring atau membawa tas berat di satu bahu.','Pakai ransel dua tali dan duduk simetris.'],
+    ['Lordosis','belakang','Bagian pinggang melengkung berlebihan ke depan, sehingga perut terdorong ke depan dan pinggang cepat pegal.','Kuatkan otot perut dan hindari sepatu hak tinggi berlebihan.'],
+    ['Kifosis','belakang','Punggung atas melengkung berlebihan ke belakang sehingga tubuh membungkuk. Dekat dengan kebiasaan menunduk ke layar.','Naikkan layar sejajar mata dan tegakkan bahu.'],
+    ['Osteoporosis','tulang','Tulang keropos karena massa dan kepadatan kalsium berkurang, sehingga mudah retak atau menekan ruas tulang belakang.','Cukupi kalsium, vitamin D, dan olahraga yang menumpu berat badan.'],
+    ['Rakhitis','tulang','Tulang anak melunak dan sulit mengeras karena kekurangan vitamin D, kalsium, atau fosfat. Kaki bisa melengkung seperti huruf O atau X.','Makanan bergizi dan berjemur pagi untuk anak.'],
+    ['Patah tulang (fraktur)','tulang','Tulang retak atau terputus akibat benturan keras atau jatuh. Perlu pembidaian agar tulang menyatu lurus.','Imobilisasi bagian yang cedera dan segera ke tenaga kesehatan.'],
+    ['Artritis','sendi','Peradangan atau pengikisan tulang rawan sendi yang menimbulkan nyeri, bengkak, kaku, dan celah sendi menyempit.','Jaga berat badan dan tetap bergerak sesuai anjuran dokter.'],
+    ['Kram dan keseleo','otot','Kram: otot berkontraksi tiba-tiba dan nyeri karena lelah, kurang pemanasan, atau dehidrasi. Keseleo: ligamen meregang berlebihan atau robek karena gerakan memuntir mendadak.','Pemanasan, minum cukup, dan istirahatkan sendi yang terkilir.']
+  ];
+  var GL={belakang:'Tulang belakang',tulang:'Tulang',sendi:'Sendi',otot:'Otot dan ligamen'};
+  function drawDis(g){
+    $('#disGrid').innerHTML=DIS.filter(function(d){return g==='semua'||d[1]===g}).map(function(d){
+      return '<article class="card dis"><span class="grp">'+GL[d[1]]+'</span><h3>'+d[0]+'</h3><p>'+d[2]+'</p><p class="tip"><b>Pencegahan:</b> '+d[3]+'</p></article>';
+    }).join('');
+  }
+  $$('#disChips .chip').forEach(function(c){c.addEventListener('click',function(){
+    $$('#disChips .chip').forEach(function(x){x.setAttribute('aria-pressed',x===c?'true':'false')});drawDis(c.dataset.g);
+  })});
+  drawDis('semua');
+
+  /* ---------- checklist ---------- */
+  var CH=['Punggung bersandar dan tegak saat duduk','Layar atau buku sejajar dengan mata','Kedua kaki menapak di lantai','Berdiri dan meregang setelah 30 sampai 45 menit','Tas dibawa dengan dua tali ransel','Minum air putih dan sarapan dengan kalsium'];
+  var cwrap=$('#checks');
+  CH.forEach(function(t,i){
+    var d=document.createElement('div');d.className='check';
+    d.innerHTML='<input type="checkbox" id="ck'+i+'"><label for="ck'+i+'">'+t+'</label>';
+    cwrap.appendChild(d);d.firstChild.addEventListener('change',upd);
+  });
+  function upd(){
+    var n=$$('#checks input:checked').length;
+    $('#chkText').textContent=n+' dari '+CH.length+' kebiasaan baik';
+    $('#chkBar').style.width=Math.round(n/CH.length*100)+'%';
+  }
+  upd();
+
+  /* ---------- reaction test ---------- */
+  var rt=$('#rt'), st='idle', t0=0, tmo=null, hist=[], best=null;
+  try{var hs=JSON.parse(store('gt-rt')||'null'); if(hs){hist=hs.h||[];best=hs.b||null}}catch(e){}
+  function rtDraw(){
+    $('#rtLast').textContent=hist.length?hist[hist.length-1]+' ms':'-';
+    $('#rtBest').textContent=best!==null?best+' ms':'-';
+    $('#rtAvg').textContent=hist.length?Math.round(hist.reduce(function(a,b){return a+b},0)/hist.length)+' ms':'-';
+    $('#rtHist').textContent=hist.length?'Percobaan terakhir: '+hist.join(' ms, ')+' ms':'Belum ada percobaan.';
+  }
+  rt.addEventListener('click',function(){
+    if(st==='idle'||st==='done'||st==='early'){
+      st='wait';rt.className='rt wait';rt.textContent='Tunggu sampai hijau...';
+      tmo=setTimeout(function(){st='go';rt.className='rt go';rt.textContent='KLIK SEKARANG';t0=performance.now()},1400+Math.random()*2600);
+    }else if(st==='wait'){
+      clearTimeout(tmo);st='early';rt.className='rt';rt.textContent='Terlalu cepat. Klik untuk coba lagi.';
+    }else if(st==='go'){
+      var ms=Math.round(performance.now()-t0);st='done';rt.className='rt';
+      rt.textContent=ms+' ms. Klik untuk mengulang.';
+      hist.push(ms);if(hist.length>5)hist.shift();if(best===null||ms<best)best=ms;
+      store('gt-rt',JSON.stringify({h:hist,b:best}));rtDraw();
+    }
+  });
+  $('#rtReset').addEventListener('click',function(){clearTimeout(tmo);hist=[];best=null;st='idle';rt.className='rt';rt.textContent='Klik untuk mulai';store('gt-rt',JSON.stringify({h:[],b:null}));rtDraw()});
+  rtDraw();
+
+  /* ---------- observation sheet ---------- */
+  try{
+    var ob=JSON.parse(store('gt-obs')||'null');
+    if(ob){['o1','o2','o3'].forEach(function(n){if(ob[n]){var r=$('input[name='+n+'][value="'+ob[n]+'"]');if(r)r.checked=true}});$('#obsNote').value=ob.note||''}
+  }catch(e){}
+  $('#obsForm').addEventListener('submit',function(e){
+    e.preventDefault();
+    var o={note:$('#obsNote').value};
+    ['o1','o2','o3'].forEach(function(n){var r=$('input[name='+n+']:checked');o[n]=r?r.value:''});
+    var ok=store('gt-obs',JSON.stringify(o));
+    $('#obsMsg').textContent=(ok===null&&!store('gt-obs'))?'Penyimpanan tidak tersedia di browser ini.':'Tersimpan di perangkat ini.';
+  });
+
+  /* ---------- glossary ---------- */
+  var TERMS=[
+    ['Impuls','Sinyal listrik yang dihantarkan sepanjang sel saraf.'],
+    ['Reseptor','Ujung saraf atau sel indra yang menerima rangsang.'],
+    ['Efektor','Bagian tubuh yang menjalankan respons, misalnya otot.'],
+    ['Neuron sensorik','Sel saraf pembawa impuls dari reseptor ke pusat saraf.'],
+    ['Neuron motorik','Sel saraf pembawa perintah dari pusat saraf ke otot.'],
+    ['Neuron perantara','Sel saraf di pusat saraf yang menghubungkan neuron sensorik dan motorik.'],
+    ['Refleks','Respons cepat dan tidak disadari yang dikendalikan sumsum tulang belakang.'],
+    ['Otak besar','Bagian otak yang mengolah rangsang, kesadaran, dan perintah gerak sadar.'],
+    ['Otak kecil','Bagian otak yang mengatur keseimbangan dan ketepatan gerak.'],
+    ['Sumsum tulang belakang','Jaringan saraf di dalam tulang belakang, jalur impuls dan pusat refleks.'],
+    ['Vertebra','Ruas tulang belakang, berjumlah 33 pada orang dewasa.'],
+    ['Sendi','Pertemuan antara dua tulang atau lebih.'],
+    ['Kartilago','Tulang rawan pelapis ujung tulang pada sendi.'],
+    ['Cairan sinovial','Cairan pelumas di dalam sendi gerak.'],
+    ['Ligamen','Jaringan pengikat yang menghubungkan tulang dengan tulang di sendi.'],
+    ['Tendon','Jaringan pengikat yang menghubungkan otot dengan tulang.'],
+    ['Fleksi','Gerakan menekuk sendi sehingga sudut antartulang mengecil.'],
+    ['Ekstensi','Gerakan meluruskan sendi sehingga sudut antartulang membesar.'],
+    ['Otot antagonis','Pasangan otot yang bekerja berlawanan, misalnya bisep dan trisep.'],
+    ['Otot sinergis','Otot yang bekerja bersamaan ke arah yang sama.'],
+    ['Diskus interkalaris','Cakram penghubung antarsel otot jantung agar berkontraksi serentak.'],
+    ['Peristaltik','Gerak otot polos mendorong makanan di saluran pencernaan.']
+  ];
+  function drawGl(){
+    var q=$('#glq').value.trim().toLowerCase();
+    var r=TERMS.filter(function(t){return !q||t[0].toLowerCase().indexOf(q)>-1||t[1].toLowerCase().indexOf(q)>-1});
+    $('#gl').innerHTML=r.map(function(t){return '<div><dt>'+t[0]+'</dt><dd>'+t[1]+'</dd></div>'}).join('');
+    $('#glCount').textContent=r.length?('Menampilkan '+r.length+' dari '+TERMS.length+' istilah'):'Tidak ada istilah yang cocok.';
+  }
+  $('#glq').addEventListener('input',drawGl);drawGl();
+
+  /* ---------- quiz ---------- */
+  var QS=[
+    {q:'Pusat kendali gerak refleks berada di...',o:['Otak besar','Otak kecil','Sumsum tulang belakang','Saraf motorik'],a:2,e:'Impuls refleks diputar di sumsum tulang belakang tanpa menunggu pengolahan otak.'},
+    {q:'Tulang disebut alat gerak pasif karena...',o:['Tidak bisa patah','Tidak bergerak sendiri tanpa tarikan otot','Tidak punya sendi','Hanya ada pada orang dewasa'],a:1,e:'Otot menarik tulang lewat tendon. Tulang sendiri tidak dapat berkontraksi.'},
+    {q:'Sendi pada siku dan lutut termasuk sendi...',o:['Peluru','Putar','Pelana','Engsel'],a:3,e:'Sendi engsel hanya bergerak satu arah, menekuk dan meluruskan.'},
+    {q:'Saat lengan ditekuk (fleksi), otot bisep dan trisep...',o:['Keduanya berkontraksi','Bisep berkontraksi, trisep berelaksasi','Bisep berelaksasi, trisep berkontraksi','Keduanya berelaksasi'],a:1,e:'Bisep dan trisep adalah pasangan antagonis yang bekerja berlawanan.'},
+    {q:'Jumlah tulang pada orang dewasa adalah...',o:['106','206','270','306'],a:1,e:'Bayi lahir dengan sekitar 270 tulang, yang menyatu menjadi 206 saat dewasa.'},
+    {q:'Neuron motorik bertugas...',o:['Membawa impuls dari indra ke otak','Menghubungkan dua neuron sensorik','Membawa perintah dari pusat saraf ke otot','Melindungi sumsum tulang belakang'],a:2,e:'Motorik berarti menggerakkan: neuron ini mengantar perintah ke otot.'},
+    {q:'Ciri otot jantung adalah...',o:['Bekerja sadar dan berinti banyak','Berbentuk gelendong tanpa lurik','Bercabang, berlurik, bekerja tidak sadar','Melekat pada tulang rangka'],a:2,e:'Otot jantung bercabang dan berlurik, terhubung diskus interkalaris, dan berdenyut otomatis.'},
+    {q:'Punggung atas yang melengkung berlebihan ke belakang disebut...',o:['Skoliosis','Lordosis','Kifosis','Osteoporosis'],a:2,e:'Kifosis berkaitan dengan kebiasaan duduk membungkuk.'},
+    {q:'Anak kekurangan vitamin D dapat mengalami...',o:['Rakhitis','Artritis','Skoliosis','Keseleo'],a:0,e:'Rakhitis membuat tulang anak lunak dan mudah melengkung.'},
+    {q:'Contoh sendi peluru adalah...',o:['Ruas jari','Bahu','Leher (atlas dan aksis)','Pergelangan tangan'],a:1,e:'Kepala humerus masuk ke mangkuk belikat sehingga lengan bergerak ke segala arah.'},
+    {q:'Fungsi utama otak kecil adalah...',o:['Menyimpan ingatan jangka panjang','Mengatur keseimbangan dan ketepatan gerak','Mengendalikan denyut jantung','Menghantar impuls ke otot'],a:1,e:'Otak kecil mengoordinasi gerakan agar seimbang dan tepat.'},
+    {q:'Keseleo (sprain) adalah cedera pada...',o:['Tulang rawan','Otot polos','Ligamen','Sumsum tulang'],a:2,e:'Ligamen mengikat tulang di sendi. Gerakan memuntir mendadak dapat merobeknya.'}
+  ];
+  var qz=$('#quiz'), order, qi, score, wrong;
+  function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+  function qStart(){order=shuffle(QS);qi=0;score=0;wrong=[];qRender()}
+  function qRender(){
+    var Q=order[qi], bestS=store('gt-best');
+    qz.innerHTML='<div class="row" style="justify-content:space-between"><b>Soal '+(qi+1)+' dari '+QS.length+'</b><span class="muted">Skor terbaik: '+(bestS!==null&&bestS!==undefined?bestS+' / '+QS.length:'belum ada')+'</span></div>'
+      +'<div class="qbar" style="margin-top:8px"><i style="width:'+(qi/QS.length*100)+'%"></i></div>'
+      +'<h3 style="margin-top:18px">'+Q.q+'</h3><div id="opts">'+Q.o.map(function(t,i){return '<button class="opt" type="button" data-i="'+i+'">'+t+'</button>'}).join('')+'</div><div id="fb" aria-live="polite"></div>';
+    $$('.opt',qz).forEach(function(b){b.addEventListener('click',function(){answer(+b.dataset.i)})});
+  }
+  function answer(i){
+    var Q=order[qi], ok=i===Q.a;
+    if(ok)score++;else wrong.push(Q);
+    $$('.opt',qz).forEach(function(b,x){b.disabled=true;if(x===Q.a)b.classList.add('right');else if(x===i)b.classList.add('wrong')});
+    var last=qi===QS.length-1;
+    $('#fb').innerHTML='<div class="explain"><b>'+(ok?'Benar.':'Belum tepat.')+'</b> '+Q.e+'</div><div style="margin-top:14px"><button class="btn" id="nx" type="button">'+(last?'Lihat hasil':'Soal berikutnya')+'</button></div>';
+    var nx=$('#nx');nx.focus();
+    nx.addEventListener('click',function(){if(last){qEnd()}else{qi++;qRender()}});
+  }
+  function qEnd(){
+    var b=store('gt-best');if(b===null||b===undefined||score>+b){store('gt-best',String(score))}
+    var msg=score>=10?'Pemahamanmu sudah kuat.':(score>=7?'Sudah baik. Ulangi bagian yang masih meleset.':'Baca lagi babnya, lalu coba kuis sekali lagi.');
+    qz.innerHTML='<p class="eyebrow">Hasil</p><div class="score">'+score+' / '+QS.length+'</div><p style="margin-top:8px">'+msg+'</p>'
+      +(wrong.length?'<h4 style="margin-top:18px">Soal yang perlu ditinjau</h4><ul>'+wrong.map(function(w){return '<li><b>'+w.q+'</b> '+w.o[w.a]+'. '+w.e+'</li>'}).join('')+'</ul>':'<p style="margin-top:14px"><b>Semua jawaban benar.</b></p>')
+      +'<div class="row" style="margin-top:18px"><button class="btn" id="again" type="button">Ulangi dengan urutan baru</button><a class="btn alt" href="#gerak">Baca materi gerak</a></div>';
+    $('#again').addEventListener('click',qStart);
+  }
+  qStart();
+})();
+</script>
+
+</body>
+</html>
